@@ -952,6 +952,24 @@ html.gliding .pj-track,html.gliding .pj-track *,html.gliding .nav,html.gliding .
 .ar-go .arr{display:inline-block;transition:transform .4s var(--ez)}
 @media(max-width:860px){.ar-row,.ar-row:nth-child(even){grid-template-columns:1fr}.ar-row:nth-child(even) .pimg{order:0}.ar-body,.ar-row:nth-child(even) .ar-body{padding:6px 8px 10px}.ar-meta{grid-template-columns:repeat(2,auto)}.ar-row{border-radius:26px}}
 @media(max-width:420px){.ar-name{font-size:34px}}
+
+/* v46 móvil: carruseles sin scroll vertical + bordes visibles sin hover */
+.op-mosaic,.rail,.op-tabs,.cat-tabs,.ar-tabs{overscroll-behavior-x:contain}
+@media (max-width:820px){
+  .op-mosaic{overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;padding-top:2px;padding-bottom:10px}
+  .op-card{transform:none!important}
+}
+.rail{overflow-y:hidden;touch-action:pan-x pan-y}
+@media (hover:none){
+  .op-card:hover,.pcard:hover .pimg{transform:none!important}
+  .ar-row{border-color:color-mix(in srgb,var(--ink) 22%,var(--line));box-shadow:0 18px 40px -30px rgba(20,20,40,.28)}
+  .ar-open{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+  .ar-tags span,.ar-chip i{border-color:color-mix(in srgb,var(--ink) 22%,var(--line))}
+  .ar-tags span{border-width:1px}
+  .ar-go{border-color:var(--ink)}
+  .ar-soon{border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}
+  .op-card{border-color:color-mix(in srgb,var(--ink) 18%,var(--line))}
+}
 </style>
 
 <div class="progress" id="progress"></div>
